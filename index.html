@@ -1,0 +1,1532 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Korean Scenario Practice</title>
+  <style>
+    :root {
+      --bg: #f7f8fc;
+      --bg-soft: #ffffff;
+      --surface: rgba(255, 255, 255, 0.76);
+      --surface-strong: #ffffff;
+      --text: #111827;
+      --text-soft: #4b5563;
+      --text-faint: #6b7280;
+      --line: rgba(15, 23, 42, 0.08);
+      --line-strong: rgba(15, 23, 42, 0.12);
+      --primary: #635bff;
+      --primary-2: #4f46e5;
+      --accent: #0f172a;
+      --success: #15803d;
+      --success-bg: #ecfdf3;
+      --danger: #b91c1c;
+      --danger-bg: #fff1f2;
+      --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.10);
+      --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --container: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(99, 91, 255, 0.10), transparent 24%),
+        radial-gradient(circle at top right, rgba(14, 165, 233, 0.10), transparent 18%),
+        linear-gradient(180deg, #fbfcff 0%, #f5f7fb 100%);
+      min-height: 100vh;
+    }
+
+    .app {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 18px 14px 56px;
+    }
+
+    .shell {
+      position: relative;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      background: rgba(255,255,255,0.72);
+      border: 1px solid rgba(255,255,255,0.65);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 24px;
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 14px;
+      z-index: 10;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), #8b5cf6);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.32), 0 10px 18px rgba(99, 91, 255, .28);
+      display: grid;
+      place-items: center;
+      color: white;
+      font-weight: 800;
+      letter-spacing: -.03em;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-transform: uppercase;
+      letter-spacing: .10em;
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1.1rem, 2vw, 1.35rem);
+      line-height: 1.1;
+      letter-spacing: -.03em;
+    }
+
+    .brand p {
+      margin: 4px 0 0;
+      color: var(--text-soft);
+      font-size: .92rem;
+      max-width: 720px;
+    }
+
+    .badge {
+      white-space: nowrap;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: #0f172a;
+      color: white;
+      font-size: .84rem;
+      font-weight: 700;
+      box-shadow: 0 12px 24px rgba(15, 23, 42, .18);
+    }
+
+    .section {
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.88);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 22px;
+      box-shadow: var(--shadow-md);
+      padding: 20px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(280px, .9fr);
+      gap: 18px;
+      align-items: stretch;
+      overflow: hidden;
+      position: relative;
+      background:
+        linear-gradient(135deg, rgba(99, 91, 255, .96), rgba(79, 70, 229, .88) 56%, rgba(14, 165, 233, .78));
+      color: white;
+      border: none;
+      box-shadow: 0 24px 70px rgba(79, 70, 229, .24);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -10% -30% auto;
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(255,255,255,.18), transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero .eyebrow { color: rgba(255,255,255,.78); }
+
+    .hero h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      letter-spacing: -.04em;
+      line-height: 1.02;
+      max-width: 760px;
+    }
+
+    .hero p {
+      margin: 0;
+      color: rgba(255,255,255,.86);
+      line-height: 1.7;
+      max-width: 760px;
+      font-size: 1rem;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      align-self: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .stat {
+      border-radius: 20px;
+      padding: 16px;
+      background: rgba(255,255,255,.16);
+      border: 1px solid rgba(255,255,255,.18);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.12);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.3rem;
+      letter-spacing: -.03em;
+      margin-bottom: 4px;
+    }
+
+    .stat span {
+      font-size: .84rem;
+      color: rgba(255,255,255,.78);
+    }
+
+    h2, h3, h4 {
+      margin: 0 0 10px;
+      letter-spacing: -.03em;
+      line-height: 1.15;
+    }
+
+    h3 { font-size: 1.24rem; }
+    h4 { font-size: 1rem; }
+    p { margin: 0; }
+    .muted { color: var(--text-faint); }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .section-head p { max-width: 760px; line-height: 1.65; color: var(--primary); font-weight: 700; }
+
+    .guide-list,
+    .bonus-list {
+      margin: 0;
+      padding-left: 22px;
+      line-height: 1.8;
+    }
+
+    .guide-list li,
+    .bonus-list li { margin-bottom: 10px; }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .menu-card,
+    .sentence-btn,
+    .pill,
+    button,
+    select,
+    .option {
+      font: inherit;
+    }
+
+    .menu-card {
+      position: relative;
+      overflow: hidden;
+      padding: 20px 18px;
+      min-height: 128px;
+      border: 1px solid rgba(99,91,255,.10);
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(244,246,255,0.94));
+      box-shadow: var(--shadow-md);
+      text-align: left;
+      cursor: pointer;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+
+    .menu-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(99,91,255,.10), transparent 32%);
+      pointer-events: none;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 46px rgba(15, 23, 42, .12);
+      border-color: rgba(99,91,255,.22);
+    }
+
+    .menu-card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 8px;
+      line-height: 1.35;
+      color: var(--primary);
+    }
+
+    .menu-card p { color: var(--text-soft); line-height: 1.55; font-size: .98rem; }
+
+    .menu-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: .78rem;
+      color: var(--primary);
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .top-actions {
+      display: flex;
+      justify-content: flex-start;
+      margin-bottom: 16px;
+    }
+
+    .back-button {
+      box-shadow: none;
+    }
+
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .flip-card {
+      background: none;
+      border: none;
+      padding: 0;
+      perspective: 1000px;
+      min-height: 178px;
+      cursor: pointer;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 178px;
+      transition: transform .55s ease;
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+
+    .face {
+      position: absolute;
+      inset: 0;
+      border-radius: 24px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      backface-visibility: hidden;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .face::after {
+      content: "";
+      position: absolute;
+      inset: auto -20% -40% auto;
+      width: 140px;
+      height: 140px;
+      background: radial-gradient(circle, rgba(255,255,255,.18), transparent 65%);
+      pointer-events: none;
+    }
+
+    .front {
+      background: linear-gradient(180deg, #111827, #1f2937 60%, #374151);
+      color: white;
+    }
+
+    .back {
+      background: linear-gradient(180deg, #635bff, #4f46e5 58%, #4338ca);
+      color: white;
+      transform: rotateY(180deg);
+    }
+
+    .label {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.12);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.88);
+    }
+
+    .face strong {
+      position: relative;
+      z-index: 1;
+      font-size: 1.16rem;
+      line-height: 1.35;
+      letter-spacing: -.02em;
+    }
+
+    .mini {
+      position: relative;
+      z-index: 1;
+      font-size: .83rem;
+      line-height: 1.5;
+      color: rgba(255,255,255,.88);
+    }
+
+    .matching-block,
+    .dialogue-stack,
+    .challenge-stack,
+    .bonus-stack {
+      display: grid;
+      gap: 18px;
+    }
+
+    .matching-layout {
+      display: grid;
+      grid-template-columns: 340px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .pill {
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      border-radius: 999px;
+      padding: 11px 14px;
+      background: #f6f7fb;
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 700;
+      transition: all .18s ease;
+    }
+
+    .pill:hover { border-color: rgba(99,91,255,.22); }
+    .pill.active {
+      background: linear-gradient(180deg, var(--primary), var(--primary-2));
+      color: white;
+      border-color: transparent;
+      box-shadow: 0 10px 22px rgba(99,91,255,.20);
+    }
+
+    .pill.done {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: rgba(21, 128, 61, 0.18);
+    }
+
+    .feedback {
+      min-height: 50px;
+      border-radius: 16px;
+      padding: 13px 14px;
+      border: 1px dashed var(--line-strong);
+      color: var(--text-faint);
+      background: #fafbfc;
+      margin-bottom: 14px;
+      line-height: 1.55;
+    }
+
+    .feedback.ok {
+      background: var(--success-bg);
+      color: var(--success);
+      border-style: solid;
+      border-color: rgba(21, 128, 61, 0.16);
+    }
+
+    .feedback.bad {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-style: solid;
+      border-color: rgba(185, 28, 28, 0.14);
+    }
+
+    .sentence-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .sentence-btn {
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 15px 16px;
+      cursor: pointer;
+      color: var(--text);
+      line-height: 1.6;
+      transition: all .18s ease;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, .04);
+    }
+
+    .sentence-btn:hover {
+      border-color: rgba(99,91,255,.22);
+      transform: translateY(-1px);
+    }
+
+    .sentence-btn.done {
+      border-color: rgba(21, 128, 61, 0.18);
+      background: #f4fff7;
+      color: var(--success);
+    }
+
+    button {
+      border: none;
+      border-radius: 14px;
+      padding: 12px 15px;
+      cursor: pointer;
+      font-weight: 700;
+      background: linear-gradient(180deg, var(--primary), var(--primary-2));
+      color: white;
+      box-shadow: 0 10px 22px rgba(99,91,255,.16);
+      transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 28px rgba(99,91,255,.22);
+    }
+
+    button.secondary {
+      background: #f3f5f9;
+      color: var(--text);
+      box-shadow: none;
+      border: 1px solid rgba(15,23,42,0.06);
+    }
+
+    button.secondary:hover {
+      box-shadow: none;
+      border-color: rgba(99,91,255,.18);
+    }
+
+    .dialogue-box,
+    .challenge-item,
+    .bonus-card {
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 18px;
+      background: rgba(255,255,255,.92);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, .05);
+    }
+
+    .line {
+      display: grid;
+      grid-template-columns: 60px minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.05);
+    }
+
+    .line:last-child { border-bottom: none; }
+
+    .speaker {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      border-radius: 999px;
+      background: rgba(99,91,255,.10);
+      color: var(--primary);
+      font-size: .84rem;
+      font-weight: 800;
+      padding: 0 12px;
+      border: 1px solid rgba(99,91,255,.10);
+    }
+
+    .line.correct {
+      background: linear-gradient(180deg, rgba(236, 253, 243, .8), rgba(255,255,255,0));
+      border-radius: 14px;
+    }
+
+    .line.wrong {
+      background: linear-gradient(180deg, rgba(255, 241, 242, .9), rgba(255,255,255,0));
+      border-radius: 14px;
+    }
+
+    .note.ok {
+      color: var(--success);
+      font-weight: 700;
+      margin-top: 8px;
+      font-size: .92rem;
+    }
+
+    .note.bad {
+      color: var(--danger);
+      font-weight: 700;
+      margin-top: 8px;
+      font-size: .92rem;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    select {
+      width: min(100%, 320px);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 14px;
+      padding: 10px 12px;
+      background: #fff;
+      color: var(--text);
+      box-shadow: inset 0 1px 1px rgba(15,23,42,0.02);
+    }
+
+    .question-zh {
+      color: var(--text-faint);
+      margin: 6px 0 12px;
+      line-height: 1.6;
+    }
+
+    .option {
+      display: flex;
+      gap: 10px;
+      align-items: start;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 12px 14px;
+      background: white;
+      margin-bottom: 10px;
+      transition: all .18s ease;
+      box-shadow: 0 8px 16px rgba(15,23,42,.03);
+    }
+
+    .option:hover {
+      border-color: rgba(99,91,255,.18);
+    }
+
+    .option.selected {
+      border-color: rgba(99,91,255,.28);
+      background: linear-gradient(180deg, rgba(99,91,255,.08), rgba(255,255,255,.95));
+      box-shadow: 0 12px 24px rgba(99,91,255,.08);
+    }
+
+    .option input {
+      margin-top: 4px;
+      accent-color: var(--primary);
+    }
+
+    .matching-label,
+    .panel-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: #f6f7fb;
+      color: var(--text-soft);
+      font-size: .74rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 1024px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .flip-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 820px) {
+      .matching-layout,
+      .section-head {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+
+      .menu-grid,
+      .flip-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .app {
+        padding: 12px 10px 40px;
+      }
+
+      .card {
+        padding: 16px;
+        border-radius: 18px;
+      }
+
+      .menu-card {
+        min-height: 110px;
+        padding: 18px 16px;
+      }
+
+      .hero-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .line {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="shell">
+      
+      <main id="app"></main>
+    </div>
+  </div>
+
+  <script>
+    const scenarios = {
+      pharmacy: {
+        id: 'pharmacy',
+        title: '약국에서 · Pharmacy Visit Practice',
+        subtitle: 'Pharmacy visit / 药店场景',
+        intro: 'A single-file offline Korean practice page focused on natural pharmacy Korean your students could actually say in real life.',
+        guide: [
+          '증상부터 짧게 말해도 괜찮아요. 예: 기침이 나요 / 목이 아파요。<br><span class="muted">先短短地说症状也可以。比如：我咳嗽 / 我喉咙痛。</span>',
+          '그다음 필요한 걸 물어보세요. 예: 혹시 감기약 있어요? / 두통약 있어요?。<br><span class="muted">然后问你需要的东西。比如：请问有感冒药吗？/ 有头痛药吗？</span>',
+          '잘 모르겠으면 짧게 다시 물어보면 돼요. 예: 이거 어떻게 먹어요? / 하루에 몇 번 먹어요?。<br><span class="muted">如果不清楚，可以再短短地问一次。比如：这个怎么吃？/ 一天吃几次？</span>',
+          '약국에서는 긴 문장보다 짧고 분명한 말이 더 자연스러워요。<br><span class="muted">在药店里，比起长句子，短而清楚的话更自然。</span>'
+        ],
+        vocab: [
+          { id: 'v1', ko: '감기약', zh: '感冒药', example: '혹시 감기약 있어요?' },
+          { id: 'v2', ko: '두통약', zh: '头痛药', example: '두통약 있어요?' },
+          { id: 'v3', ko: '기침', zh: '咳嗽', example: '기침이 계속 나요.' },
+          { id: 'v4', ko: '열', zh: '发烧 / 发热', example: '열도 좀 있어요.' },
+          { id: 'v5', ko: '목이 아파요', zh: '喉咙痛', example: '목이 많이 아파요.' },
+          { id: 'v6', ko: '콧물', zh: '流鼻涕', example: '콧물도 나요.' },
+          { id: 'v7', ko: '배가 아파요', zh: '肚子疼', example: '배가 아파요.' },
+          { id: 'v8', ko: '약', zh: '药', example: '약 좀 추천해 주세요.' },
+          { id: 'v9', ko: '반창고', zh: '创可贴', example: '반창고 있어요?' },
+          { id: 'v10', ko: '마스크', zh: '口罩', example: '마스크도 하나 주세요.' },
+          { id: 'v11', ko: '하루에 몇 번', zh: '一天几次', example: '하루에 몇 번 먹어요?' },
+          { id: 'v12', ko: '식후에', zh: '饭后', example: '식후에 먹으면 돼요?' },
+          { id: 'v13', ko: '자기 전에', zh: '睡前', example: '자기 전에 먹어도 돼요?' },
+          { id: 'v14', ko: '어떻게 먹어요?', zh: '怎么吃 / 怎么服用？', example: '이거 어떻게 먹어요?' },
+          { id: 'v15', ko: '얼마예요?', zh: '多少钱？', example: '이거 얼마예요?' }
+        ],
+        matchingSets: [
+          {
+            title: '2A. Symptoms → natural things a student might say',
+            instruction: 'Choose a vocab word, then tap the sentence where it fits naturally.',
+            pairs: [
+              { id: 'm1', word: '기침', sentence: '어제부터 ______이 계속 나요.' },
+              { id: 'm2', word: '열', sentence: '몸이 좀 뜨겁고 ______도 있어요.' },
+              { id: 'm3', word: '목이 아파요', sentence: '물을 마실 때도 불편할 정도로 ______.' },
+              { id: 'm4', word: '콧물', sentence: '재채기도 하고 ______도 나요.' },
+              { id: 'm5', word: '배가 아파요', sentence: '아침부터 ______서 약을 찾고 있어요.' },
+              { id: 'm6', word: '두통약', sentence: '머리가 너무 아픈데 ______ 있어요?' },
+              { id: 'm7', word: '감기약', sentence: '기침하고 열이 있어서 ______ 있는지 여쭤보고 싶어요.' },
+              { id: 'm8', word: '약', sentence: '어떤 ______이 좋은지 잘 모르겠어요.' },
+              { id: 'm9', word: '마스크', sentence: '약이랑 ______도 하나 주세요.' },
+              { id: 'm10', word: '반창고', sentence: '손을 좀 다쳤는데 ______ 있어요?' }
+            ]
+          },
+          {
+            title: '2B. Medicine use and follow-up questions',
+            instruction: 'Match the pharmacy phrase to the follow-up line where a student would really say it.',
+            pairs: [
+              { id: 'm11', word: '하루에 몇 번', sentence: '이 약은 ______ 먹어요?' },
+              { id: 'm12', word: '식후에', sentence: '이거 ______ 먹으면 돼요?' },
+              { id: 'm13', word: '자기 전에', sentence: '낮에는 수업이 있어서 ______ 먹어도 돼요?' },
+              { id: 'm14', word: '어떻게 먹어요?', sentence: '죄송한데, 이거 ______' },
+              { id: 'm15', word: '얼마예요?', sentence: '이 약이랑 마스크까지 다 해서 ______' },
+              { id: 'm16', word: '감기약', sentence: '열도 있고 목도 아픈데 혹시 ______ 있어요?' },
+              { id: 'm17', word: '두통약', sentence: '머리가 너무 아파서 ______ 하나 사고 싶어요.' },
+              { id: 'm18', word: '약', sentence: '졸리지 않는 ______ 있으면 추천해 주세요.' },
+              { id: 'm19', word: '반창고', sentence: '상처가 작아서 일단 ______만 하나 사고 싶어요.' },
+              { id: 'm20', word: '마스크', sentence: '감기 기운이 있어서 ______도 같이 살게요.' }
+            ]
+          }
+        ],
+        dialogues: [
+          {
+            id: 'd1',
+            title: '3A. Cold symptoms',
+            focus: 'Say your symptoms first, then ask for medicine.',
+            lines: [
+              { speaker: '약사', text: '어서 오세요. 어디가 불편하세요?' },
+              { speaker: '학생', text: '______ 나고 목도 아파요.', answer: '기침이', options: ['기침이', '얼마예요?', '식후에'] },
+              { speaker: '약사', text: '열도 있으세요?' },
+              { speaker: '학생', text: '네, ______ 좀 있어요.', answer: '열도', options: ['열도', '마스크도', '감기약도'] },
+              { speaker: '학생', text: '혹시 ______ 있어요?', answer: '감기약', options: ['감기약', '반창고', '자기 전에'] }
+            ]
+          },
+          {
+            id: 'd2',
+            title: '3B. Asking how to take the medicine',
+            focus: 'Use short spoken follow-up questions if you are unsure.',
+            lines: [
+              { speaker: '약사', text: '이 약은 식후에 하루 세 번 드세요.' },
+              { speaker: '학생', text: '죄송한데, ______ 먹어요?', answer: '하루에 몇 번', options: ['하루에 몇 번', '감기약', '콧물'] },
+              { speaker: '약사', text: '하루 세 번이요.' },
+              { speaker: '학생', text: '아, 그럼 ______ 먹으면 되네요?', answer: '식후에', options: ['식후에', '마스크', '열'] }
+            ]
+          },
+          {
+            id: 'd3',
+            title: '3C. Headache medicine',
+            focus: 'Ask for a different type of medicine and check the price.',
+            lines: [
+              { speaker: '약사', text: '무슨 약 찾으세요?' },
+              { speaker: '학생', text: '머리가 많이 아파서 ______ 있어요?', answer: '두통약', options: ['두통약', '반창고', '식후에'] },
+              { speaker: '약사', text: '네, 있어요.' },
+              { speaker: '학생', text: '이거 ______?', answer: '얼마예요?', options: ['얼마예요?', '하루에 몇 번', '어떻게 먹어요?'] }
+            ]
+          },
+          {
+            id: 'd4',
+            title: '3D. Small everyday item',
+            focus: 'Ask for a common item people also buy at the pharmacy.',
+            lines: [
+              { speaker: '학생', text: '손을 좀 다쳤는데 ______ 있어요?', answer: '반창고', options: ['반창고', '두통약', '기침'] },
+              { speaker: '약사', text: '네, 있어요.' },
+              { speaker: '학생', text: '좋아요. 그럼 ______도 하나 주세요.', answer: '마스크', options: ['마스크', '식후에', '하루에 몇 번'] }
+            ]
+          }
+        ],
+        challenge: [
+          { prompt: 'You want to answer: 어디가 불편하세요?', zh: '你想回答：哪里不舒服？', options: ['기침이 나고 목이 아파요.', '카드로 할게요.', '지금 학교에 가요.'], answer: '기침이 나고 목이 아파요.' },
+          { prompt: 'You want to ask if they have cold medicine.', zh: '你想问有没有感冒药。', options: ['혹시 감기약 있어요?', '감기약 하나 주세요.', '감기약은 학생이에요.'], answer: '혹시 감기약 있어요?' },
+          { prompt: 'You want to say you have a fever too.', zh: '你想说你也有点发烧。', options: ['열도 좀 있어요.', '열도 마셔요.', '열도 비싸요.'], answer: '열도 좀 있어요.' },
+          { prompt: 'You want to ask how often to take the medicine.', zh: '你想问一天吃几次。', options: ['하루에 몇 번 먹어요?', '하루에 몇 시예요?', '하루에 몇 명이에요?'], answer: '하루에 몇 번 먹어요?' },
+          { prompt: 'You want to ask if you should take it after meals.', zh: '你想问是不是饭后吃。', options: ['식후에 먹어요?', '식후에 가요?', '식후에 약국이에요?'], answer: '식후에 먹어요?' },
+          { prompt: 'You want to ask how to take it.', zh: '你想问这个怎么吃。', options: ['이거 어떻게 먹어요?', '이거 어디예요?', '이거 몇 명이에요?'], answer: '이거 어떻게 먹어요?' },
+          { prompt: 'You want headache medicine.', zh: '你想要头痛药。', options: ['두통약 있어요?', '두통약이 목이 아파요.', '두통약을 자요.'], answer: '두통약 있어요?' },
+          { prompt: 'You want to ask if they have band-aids.', zh: '你想问有没有创可贴。', options: ['혹시 반창고 있어요?', '반창고를 하루에 몇 번 먹어요?', '반창고가 목이 아파요.'], answer: '혹시 반창고 있어요?' },
+          { prompt: 'You want to ask the price.', zh: '你想问价格。', options: ['이거 얼마예요?', '이거 언제예요?', '이거 누구예요?'], answer: '이거 얼마예요?' },
+          { prompt: 'You want to ask for a mask too.', zh: '你还想要一个口罩。', options: ['마스크도 하나 주세요.', '마스크도 하루에 몇 번이에요?', '마스크도 식후에예요?'], answer: '마스크도 하나 주세요.' }
+        ],
+        bonusTips: [
+          { ko: '긴장되면 증상부터 짧게 말해도 괜찮아요. 예: 기침이 나요 / 목이 아파요.', zh: '如果紧张，先短短地说症状也可以。比如：我咳嗽 / 我喉咙痛。' },
+          { ko: '약국에서는 긴 문장보다 짧고 분명한 말이 더 자연스러워요.', zh: '在药店里，比起长句子，短而清楚的话更自然。' },
+          { ko: '가장 유용한 질문은 이거예요: 이거 어떻게 먹어요? / 하루에 몇 번 먹어요? / 식후에 먹어요? / 이거 얼마예요?', zh: '最有用的问题是这些：这个怎么吃？/ 一天吃几次？/ 是饭后吃吗？/ 这个多少钱？' },
+          { ko: '약 말고도 자주 찾는 물건이 있어요. 예: 반창고 있어요? / 생리대 있어요? / 모기약 있어요?', zh: '除了药以外，也常常会找这些东西。比如：有创可贴吗？/ 有卫生巾吗？/ 有驱蚊药吗？' },
+          { ko: '눈으로만 읽지 말고 소리 내서 따라 말하면 훨씬 더 빨리 익숙해져요.', zh: '不要只用眼睛看，大声跟读会更快变熟。' }
+        ],
+        funMissions: [
+          { ko: '미션 1: 증상 세 개를 한 문장으로 말해 보세요. 예: 기침이 나고 목도 아프고 열도 좀 있어요.', zh: '任务1：把三个症状放在一个句子里说出来。比如：我咳嗽、喉咙也痛，还有一点发烧。' },
+          { ko: '미션 2: 아주 급한 상황이라고 생각하고 5초 안에 말해 보세요. 예: 혹시 감기약 있어요?', zh: '任务2：假装现在很急，在5秒内说出来。比如：请问有感冒药吗？' },
+          { ko: '미션 3: 친구와 역할극을 해 보세요. 한 사람은 약사, 한 사람은 학생이에요.', zh: '任务3：和朋友做角色扮演。一个人当药剂师，一个人当学生。' },
+          { ko: '미션 4: 같은 말을 조금 더 공손하게, 그리고 조금 더 편하게 두 번 말해 보세요.', zh: '任务4：把同一句话分别用更礼貌和更轻松的方式说两遍。' }
+        ]
+      },
+      convenience: {
+        id: 'convenience',
+        title: '편의점에서 · Convenience Store Practice',
+        subtitle: 'Convenience store / 便利店场景',
+        intro: 'A real-life convenience-store guide focused on short spoken Korean students could actually use while buying food, drinks, and small daily items.',
+        guide: [
+          '필요한 물건부터 바로 말하면 돼요. 예: 삼각김밥 어디 있어요? / 물 어디 있어요?。<br><span class="muted">可以直接先说你要的东西。比如：三角饭团在哪里？/ 水在哪里？</span>',
+          '계산할 때 자주 듣는 질문을 익혀 두면 좋아요. 예: 데워 드릴까요? / 봉투 필요하세요?。<br><span class="muted">结账时常听到的问题要先熟悉。比如：要帮你加热吗？/ 需要袋子吗？</span>',
+          '짧은 추가 표현도 자주 써요. 예: 젓가락도 주세요 / 영수증도 주세요。<br><span class="muted">短短的追加表达也很常用。比如：也请给我筷子 / 也请给我小票。</span>',
+          '편의점에서는 짧고 분명하게 말하는 게 제일 자연스러워요。<br><span class="muted">在便利店里，短而清楚地说最自然。</span>'
+        ],
+        vocab: [
+          { id: 'c1', ko: '삼각김밥', zh: '三角饭团', example: '삼각김밥 어디 있어요?' },
+          { id: 'c2', ko: '컵라면', zh: '杯面', example: '컵라면 어디 있어요?' },
+          { id: 'c3', ko: '물', zh: '水', example: '물 어디 있어요?' },
+          { id: 'c4', ko: '봉투', zh: '袋子', example: '봉투 하나 주세요.' },
+          { id: 'c5', ko: '젓가락', zh: '筷子', example: '젓가락도 주세요.' },
+          { id: 'c6', ko: '영수증', zh: '小票', example: '영수증도 주세요.' },
+          { id: 'c7', ko: '데워 주세요', zh: '请加热', example: '이거 데워 주세요.' },
+          { id: 'c8', ko: '전자레인지', zh: '微波炉', example: '전자레인지 사용해도 돼요?' },
+          { id: 'c9', ko: '카드로 할게요', zh: '我刷卡', example: '카드로 할게요.' },
+          { id: 'c10', ko: '현금', zh: '现金', example: '현금도 돼요?' },
+          { id: 'c11', ko: '뜨거운 물', zh: '热水', example: '뜨거운 물 어디 있어요?' },
+          { id: 'c12', ko: '도시락', zh: '便当', example: '도시락 어디 있어요?' },
+          { id: 'c13', ko: '휴지', zh: '纸巾', example: '휴지 있어요?' },
+          { id: 'c14', ko: '우산', zh: '雨伞', example: '혹시 우산 있어요?' },
+          { id: 'c15', ko: '얼마예요?', zh: '多少钱？', example: '이거 얼마예요?' }
+        ],
+        matchingSets: [
+          {
+            title: '2A. Common food and drink items students often see in Korean convenience stores',
+            instruction: 'Choose a Korean item word, then match it with the correct Chinese meaning.',
+            pairs: [
+              { id: 'cm1', word: '삼각김밥', sentence: '三角饭团' },
+              { id: 'cm2', word: '컵라면', sentence: '杯面' },
+              { id: 'cm3', word: '도시락', sentence: '便当' },
+              { id: 'cm4', word: '핫바', sentence: '热狗棒 / 肉肠棒' },
+              { id: 'cm5', word: '바나나우유', sentence: '香蕉牛奶' },
+              { id: 'cm6', word: '샌드위치', sentence: '三明治' },
+              { id: 'cm7', word: '김밥', sentence: '紫菜包饭' },
+              { id: 'cm8', word: '커피', sentence: '咖啡' },
+              { id: 'cm9', word: '과자', sentence: '零食 / 饼干' },
+              { id: 'cm10', word: '음료수', sentence: '饮料' }
+            ]
+          },
+          {
+            title: '2B. Common supply and daily-use items in Korean convenience stores',
+            instruction: 'Choose a Korean item word, then match it with the correct Chinese meaning.',
+            pairs: [
+              { id: 'cm11', word: '봉투', sentence: '塑料袋 / 袋子' },
+              { id: 'cm12', word: '젓가락', sentence: '筷子' },
+              { id: 'cm13', word: '휴지', sentence: '纸巾' },
+              { id: 'cm14', word: '우산', sentence: '雨伞' },
+              { id: 'cm15', word: '보조배터리', sentence: '充电宝' },
+              { id: 'cm16', word: '마스크', sentence: '口罩' },
+              { id: 'cm17', word: '생리대', sentence: '卫生巾' },
+              { id: 'cm18', word: '칫솔', sentence: '牙刷' },
+              { id: 'cm19', word: '양말', sentence: '袜子' },
+              { id: 'cm20', word: '배터리', sentence: '电池' }
+            ]
+          }
+        ],
+        dialogues: [
+          {
+            id: 'cd1',
+            title: '3A. Finding food',
+            focus: 'Ask where something is, then buy it simply.',
+            lines: [
+              { speaker: '학생', text: '저기요, ______ 어디 있어요?', answer: '삼각김밥', options: ['삼각김밥', '영수증', '봉투'] },
+              { speaker: '직원', text: '저쪽 냉장고에 있어요.' },
+              { speaker: '학생', text: '감사합니다. 그럼 ______은 어디 있어요?', answer: '물', options: ['물', '전자레인지', '현금'] }
+            ]
+          },
+          {
+            id: 'cd2',
+            title: '3B. Heating food',
+            focus: 'Respond naturally at the counter when buying ready-to-eat food.',
+            lines: [
+              { speaker: '직원', text: '이거 데워 드릴까요?' },
+              { speaker: '학생', text: '네, ______.', answer: '데워 주세요', options: ['데워 주세요', '뜨거운 물이에요', '봉투예요'] },
+              { speaker: '학생', text: '그리고 ______도 주세요.', answer: '젓가락', options: ['젓가락', '우산', '현금'] }
+            ]
+          },
+          {
+            id: 'cd3',
+            title: '3C. Payment',
+            focus: 'Pay and ask for small extras in short spoken Korean.',
+            lines: [
+              { speaker: '직원', text: '봉투 필요하세요?' },
+              { speaker: '학생', text: '네, ______ 하나 주세요.', answer: '봉투', options: ['봉투', '컵라면', '휴지'] },
+              { speaker: '학생', text: '결제는 ______.', answer: '카드로 할게요', options: ['카드로 할게요', '전자레인지예요', '영수증이에요'] },
+              { speaker: '학생', text: '아, ______도 주세요.', answer: '영수증', options: ['영수증', '물', '현금'] }
+            ]
+          },
+          {
+            id: 'cd4',
+            title: '3D. Small everyday item',
+            focus: 'Ask for a common non-food item at the convenience store.',
+            lines: [
+              { speaker: '학생', text: '밖에 비가 와서 ______ 있어요?', answer: '우산', options: ['우산', '삼각김밥', '도시락'] },
+              { speaker: '직원', text: '네, 저쪽에 있어요.' },
+              { speaker: '학생', text: '좋아요. 그럼 하나 주세요.', answer: '하나 주세요', options: ['하나 주세요', '뜨거운 물', '카드'] }
+            ]
+          }
+        ],
+        challenge: [
+          { prompt: 'You want to ask where the triangle kimbap is.', zh: '你想问三角饭团在哪里。', options: ['삼각김밥 어디 있어요?', '삼각김밥이 학생이에요?', '삼각김밥을 입어요?'], answer: '삼각김밥 어디 있어요?' },
+          { prompt: 'You want to ask where the water is.', zh: '你想问水在哪里。', options: ['물 어디 있어요?', '물을 데워 주세요.', '물이 봉투예요.'], answer: '물 어디 있어요?' },
+          { prompt: 'You want a bag.', zh: '你想要一个袋子。', options: ['봉투 하나 주세요.', '봉투가 뜨거워요.', '봉투를 마셔요.'], answer: '봉투 하나 주세요.' },
+          { prompt: 'You want chopsticks too.', zh: '你还想要筷子。', options: ['젓가락도 주세요.', '젓가락이 물이에요.', '젓가락을 가요.'], answer: '젓가락도 주세요.' },
+          { prompt: 'You want the food heated.', zh: '你想让店员加热。', options: ['데워 주세요.', '데워가 학생이에요.', '데워를 마셔요.'], answer: '데워 주세요.' },
+          { prompt: 'You want to ask to use the microwave.', zh: '你想问能不能用微波炉。', options: ['전자레인지 사용해도 돼요?', '전자레인지가 얼마예요?', '전자레인지를 입어요?'], answer: '전자레인지 사용해도 돼요?' },
+          { prompt: 'You want to pay by card.', zh: '你想刷卡。', options: ['카드로 할게요.', '카드가 도시락이에요.', '카드를 뜨거운 물로 해요.'], answer: '카드로 할게요.' },
+          { prompt: 'You want to ask if cash is okay too.', zh: '你想问现金可不可以。', options: ['현금도 돼요?', '현금이 젓가락이에요?', '현금을 먹어요?'], answer: '현금도 돼요?' },
+          { prompt: 'You want a receipt too.', zh: '你也想要小票。', options: ['영수증도 주세요.', '영수증이 전자레인지예요.', '영수증을 마셔요.'], answer: '영수증도 주세요.' },
+          { prompt: 'You want to ask if they sell umbrellas.', zh: '你想问有没有卖雨伞。', options: ['우산 있어요?', '우산을 데워 주세요.', '우산이 카드로 할게요.'], answer: '우산 있어요?' }
+        ],
+        bonusTips: [
+          { ko: '편의점에서는 한 문장만 잘 말해도 대부분 충분해요. 예: 물 어디 있어요? / 삼각김밥 어디 있어요?', zh: '在便利店里，只要把一句话说清楚，通常就够用了。比如：水在哪里？/ 三角饭团在哪里？' },
+          { ko: '계산할 때는 데워 드릴까요?, 봉투 필요하세요? 같은 질문을 자주 들어요.', zh: '结账时经常会听到像“要帮你加热吗？”“需要袋子吗？”这样的问题。' },
+          { ko: '음식 말고도 자주 찾는 물건이 있어요. 예: 휴지 있어요? / 우산 있어요? / 배터리 있어요?', zh: '除了食物以外，也常常会找其他东西。比如：有纸巾吗？/ 有雨伞吗？/ 有电池吗？' },
+          { ko: '계산할 때 현금영수증 필요하세요?라고 들을 수 있어요. 현금 결제했을 때 영수증이 필요한지 묻는 말이에요. 필요하면 네, 해 주세요. / 아니면 아니요, 괜찮아요.라고 하면 돼요.', zh: '结账时你可能会听到“需要现金收据吗？”。这是在问你现金付款后要不要收据。需要的话可以说：要，请帮我开。不要的话可以说：不用，没关系。' },
+          { ko: '또 포인트 카드 적립하세요?라고 들을 수도 있어요. 멤버십 포인트를 쌓을지 묻는 말이에요. 있으면 네, 있어요. / 없으면 아니요, 없어요.라고 하면 자연스러워요.', zh: '另外你也可能会听到“要积点数吗？”。意思是要不要累计会员积分。有的话可以说：有。没有的话可以说：没有。这样很自然。' },
+          { ko: '소리 내서 따라 읽으면 계산할 때 훨씬 덜 얼어요.', zh: '大声跟读的话，结账时会更不容易卡住。' }
+        ],
+        funMissions: [
+          { ko: '미션 1: 편의점에서 바로 쓸 수 있는 문장을 세 개 말해 보세요.', zh: '任务1：说出三个在便利店里马上能用的句子。' },
+          { ko: '미션 2: 점원처럼 빨리 말하는 친구에게 대답해 보세요.', zh: '任务2：让朋友像店员一样快一点说，你来练习回答。' },
+          { ko: '미션 3: 음식 하나, 음료 하나, 작은 물건 하나를 같이 사는 상황을 역할극으로 해 보세요.', zh: '任务3：做一个角色扮演：同时买一个食物、一个饮料、一个小物品。' },
+          { ko: '미션 4: 같은 문장을 더 공손하게 한 번, 더 편하게 한 번 말해 보세요.', zh: '任务4：把同一句话说得更礼貌一次、再更随意一次。' }
+        ]
+      }
+
+      ,clothing: {
+        id: 'clothing',
+        title: '옷가게에서 · Clothing Store Practice',
+        subtitle: 'Clothing store / 服装店场景',
+        intro: 'A real-life clothing-store guide focused on short, useful Korean for asking about size, color, trying things on, and reacting naturally in the fitting process.',
+        guide: [
+          '먼저 찾는 옷을 말하면 돼요. 예: 셔츠 찾고 있어요 / 바지 보고 있어요。<br><span class="muted">先说你在找什么衣服就可以。比如：我在找衬衫 / 我在看裤子。</span>',
+          '그다음 사이즈나 색을 물어보면 자연스러워요. 예: M 사이즈 있어요? / 다른 색도 있어요?。<br><span class="muted">然后问尺码或颜色会很自然。比如：有M码吗？/ 还有别的颜色吗？</span>',
+          '입어 볼 때는 짧게 말해도 충분해요. 예: 입어 봐도 돼요? / 탈의실 어디예요?。<br><span class="muted">试穿的时候短短地说也完全够了。比如：可以试穿吗？/ 试衣间在哪里？</span>',
+          '잘 맞는지 말할 때도 간단하게 표현해요. 예: 좀 커요 / 조금 작아요 / 괜찮아요。<br><span class="muted">说明合不合身时也可以简单表达。比如：有点大 / 有点小 / 还可以。</span>'
+        ],
+        vocab: [
+          { id: 'cl1', ko: '셔츠', zh: '衬衫', example: '셔츠 찾고 있어요.' },
+          { id: 'cl2', ko: '바지', zh: '裤子', example: '바지도 보고 있어요.' },
+          { id: 'cl3', ko: '치마', zh: '裙子', example: '치마도 있어요?' },
+          { id: 'cl4', ko: '사이즈', zh: '尺码', example: 'M 사이즈 있어요?' },
+          { id: 'cl5', ko: '다른 색', zh: '别的颜色', example: '다른 색도 있어요?' },
+          { id: 'cl6', ko: '검은색', zh: '黑色', example: '검은색으로 보고 있어요.' },
+          { id: 'cl7', ko: '입어 봐도 돼요?', zh: '可以试穿吗？', example: '이거 입어 봐도 돼요?' },
+          { id: 'cl8', ko: '탈의실', zh: '试衣间', example: '탈의실 어디예요?' },
+          { id: 'cl9', ko: '좀 커요', zh: '有点大', example: '이건 좀 커요.' },
+          { id: 'cl10', ko: '조금 작아요', zh: '有点小', example: '이건 조금 작아요.' },
+          { id: 'cl11', ko: '괜찮아요', zh: '还不错 / 可以', example: '이거 괜찮아요.' },
+          { id: 'cl12', ko: '얼마예요?', zh: '多少钱？', example: '이거 얼마예요?' },
+          { id: 'cl13', ko: '할인', zh: '打折', example: '이거 할인돼요?' },
+          { id: 'cl14', ko: '카드로 할게요', zh: '我刷卡', example: '카드로 할게요.' },
+          { id: 'cl15', ko: '다른 사이즈', zh: '别的尺码', example: '다른 사이즈 있어요?' }
+        ],
+        matchingSets: [
+          {
+            title: '2A. Clothing-store words → natural shopping lines',
+            instruction: 'Choose a vocab word, then tap the sentence where it fits naturally.',
+            pairs: [
+              { id: 'clm1', word: '셔츠', sentence: '오늘은 ______ 찾고 있어요.' },
+              { id: 'clm2', word: '바지', sentence: '검은 ______도 같이 보고 있어요.' },
+              { id: 'clm3', word: '사이즈', sentence: '이거 M ______ 있어요?' },
+              { id: 'clm4', word: '다른 색', sentence: '이 디자인 예쁜데 ______도 있어요?' },
+              { id: 'clm5', word: '검은색', sentence: '저는 그냥 ______으로 보고 있어요.' },
+              { id: 'clm6', word: '탈의실', sentence: '죄송한데 ______ 어디예요?' },
+              { id: 'clm7', word: '다른 사이즈', sentence: '이건 조금 작은데 ______ 있어요?' },
+              { id: 'clm8', word: '좀 커요', sentence: '입어 보니까 허리가 ______.' },
+              { id: 'clm9', word: '조금 작아요', sentence: '팔 부분이 ______.' },
+              { id: 'clm10', word: '괜찮아요', sentence: '생각보다 이거 ______.' }
+            ]
+          },
+          {
+            title: '2B. Useful follow-up phrases while shopping',
+            instruction: 'Match the clothing-store phrase to the follow-up line where a student would really say it.',
+            pairs: [
+              { id: 'clm11', word: '입어 봐도 돼요?', sentence: '이거 마음에 드는데 ______' },
+              { id: 'clm12', word: '얼마예요?', sentence: '이거 ______' },
+              { id: 'clm13', word: '할인', sentence: '혹시 이거 ______돼요?' },
+              { id: 'clm14', word: '카드로 할게요', sentence: '네, ______.' },
+              { id: 'clm15', word: '다른 사이즈', sentence: '조금 큰데 ______ 있어요?' },
+              { id: 'clm16', word: '셔츠', sentence: '이 ______는 괜찮은데 바지가 더 마음에 들어요.' },
+              { id: 'clm17', word: '치마', sentence: '긴 ______도 있어요?' },
+              { id: 'clm18', word: '검은색', sentence: '저는 ______으로 다시 볼게요.' },
+              { id: 'clm19', word: '사이즈', sentence: '이건 제 ______가 아닌 것 같아요.' },
+              { id: 'clm20', word: '괜찮아요', sentence: '입어 보니까 생각보다 ______.' }
+            ]
+          }
+        ],
+        dialogues: [
+          {
+            id: 'cld1',
+            title: '3A. Looking for something specific',
+            focus: 'Say what you want and ask about color or size naturally.',
+            lines: [
+              { speaker: '직원', text: '찾으시는 거 있으세요?' },
+              { speaker: '학생', text: '네, ______ 찾고 있어요.', answer: '셔츠', options: ['셔츠', '할인', '탈의실'] },
+              { speaker: '학생', text: '가능하면 ______으로 보고 싶어요.', answer: '검은색', options: ['검은색', '영수증', '도시락'] },
+              { speaker: '학생', text: '그리고 M ______ 있어요?', answer: '사이즈', options: ['사이즈', '전자레인지', '뜨거운 물'] }
+            ]
+          },
+          {
+            id: 'cld2',
+            title: '3B. Trying it on',
+            focus: 'Ask to try it on and check the fitting room.',
+            lines: [
+              { speaker: '학생', text: '이거 ______?', answer: '입어 봐도 돼요?', options: ['입어 봐도 돼요?', '얼마예요?', '괜찮아요?'] },
+              { speaker: '직원', text: '네, 가능하세요.' },
+              { speaker: '학생', text: '그럼 ______ 어디예요?', answer: '탈의실', options: ['탈의실', '셔츠', '할인'] }
+            ]
+          },
+          {
+            id: 'cld3',
+            title: '3C. Talking about fit',
+            focus: 'Use short natural lines to say whether the clothes fit well.',
+            lines: [
+              { speaker: '직원', text: '어떠세요? 잘 맞으세요?' },
+              { speaker: '학생', text: '음, 이건 ______.', answer: '좀 커요', options: ['좀 커요', '카드로 할게요', '다른 색'] },
+              { speaker: '학생', text: '혹시 ______ 있어요?', answer: '다른 사이즈', options: ['다른 사이즈', '얼마예요?', '할인'] }
+            ]
+          },
+          {
+            id: 'cld4',
+            title: '3D. Price and payment',
+            focus: 'Ask the price, check discount, and pay naturally.',
+            lines: [
+              { speaker: '학생', text: '이거 ______?', answer: '얼마예요?', options: ['얼마예요?', '탈의실이에요?', '검은색이에요?'] },
+              { speaker: '학생', text: '혹시 ______돼요?', answer: '할인', options: ['할인', '셔츠', '사이즈'] },
+              { speaker: '학생', text: '좋아요. 그럼 ______.', answer: '카드로 할게요', options: ['카드로 할게요', '입어 봐도 돼요?', '조금 작아요'] }
+            ]
+          }
+        ],
+        challenge: [
+          { prompt: 'You want to say you are looking for a shirt.', zh: '你想说你在找衬衫。', options: ['셔츠 찾고 있어요.', '셔츠가 뜨거워요.', '셔츠를 마셔요.'], answer: '셔츠 찾고 있어요.' },
+          { prompt: 'You want to ask if they have medium size.', zh: '你想问有没有M码。', options: ['M 사이즈 있어요?', 'M 사이즈가 비 와요?', 'M 사이즈를 먹어요?'], answer: 'M 사이즈 있어요?' },
+          { prompt: 'You want to ask if there is another color.', zh: '你想问有没有别的颜色。', options: ['다른 색도 있어요?', '다른 색을 데워 주세요.', '다른 색이 도시락이에요.'], answer: '다른 색도 있어요?' },
+          { prompt: 'You want to ask if you can try it on.', zh: '你想问可不可以试穿。', options: ['입어 봐도 돼요?', '입어 봐서 카드예요?', '입어 봐도 우산이에요?'], answer: '입어 봐도 돼요?' },
+          { prompt: 'You want to ask where the fitting room is.', zh: '你想问试衣间在哪里。', options: ['탈의실 어디예요?', '탈의실이 할인이에요?', '탈의실을 먹어요?'], answer: '탈의실 어디예요?' },
+          { prompt: 'You want to say it is a little big.', zh: '你想说有点大。', options: ['좀 커요.', '좀 바빠요.', '좀 물이에요.'], answer: '좀 커요.' },
+          { prompt: 'You want to say it is a little small.', zh: '你想说有点小。', options: ['조금 작아요.', '조금 따뜻해요.', '조금 봉투예요.'], answer: '조금 작아요.' },
+          { prompt: 'You want to ask if there is another size.', zh: '你想问还有别的尺码吗。', options: ['다른 사이즈 있어요?', '다른 사이즈를 마셔요?', '다른 사이즈가 영수증이에요.'], answer: '다른 사이즈 있어요?' },
+          { prompt: 'You want to ask the price.', zh: '你想问价格。', options: ['이거 얼마예요?', '이거 어디예요?', '이거 컵라면이에요?'], answer: '이거 얼마예요?' },
+          { prompt: 'You want to pay by card.', zh: '你想刷卡。', options: ['카드로 할게요.', '카드가 셔츠예요.', '카드를 입어 볼게요.'], answer: '카드로 할게요.' }
+        ],
+        bonusTips: [
+          { ko: '옷가게에서는 긴 설명보다 짧은 표현이 더 자연스러워요. 예: 셔츠 찾고 있어요 / M 사이즈 있어요?', zh: '在服装店里，比起长篇解释，短短的表达更自然。比如：我在找衬衫 / 有M码吗？' },
+          { ko: '입어 본 뒤에는 맞는지만 간단히 말해도 돼요. 예: 좀 커요 / 조금 작아요 / 괜찮아요.', zh: '试穿之后，只要简单说合不合身就可以。比如：有点大 / 有点小 / 还可以。' },
+          { ko: '자주 나오는 질문은 다른 색도 있어요?, 다른 사이즈 있어요?, 이거 얼마예요?예요.', zh: '最常出现的问题有：还有别的颜色吗？/ 还有别的尺码吗？/ 这个多少钱？' },
+          { ko: '한국 옷가게에서는 입어 보실래요?라고 들을 수도 있어요. 그러면 네, 입어 볼게요. / 아니요, 괜찮아요.라고 하면 자연스러워요.', zh: '在韩国服装店里也可能会听到“要试穿吗？”。这时自然的回答可以是：好，我试穿一下。/ 不用了，没关系。' },
+          { ko: '소리 내서 따라 읽으면 옷가게에서 당황하지 않고 더 쉽게 말할 수 있어요.', zh: '如果大声跟读，在服装店里会更不容易慌，也更容易开口。' }
+        ],
+        funMissions: [
+          { ko: '미션 1: 색, 사이즈, 가격을 한 번씩 물어보는 짧은 역할극을 해 보세요.', zh: '任务1：做一个短短的角色扮演，分别问颜色、尺码和价格。' },
+          { ko: '미션 2: 같은 옷에 대해 괜찮아요 / 좀 커요 / 조금 작아요를 번갈아 말해 보세요.', zh: '任务2：针对同一件衣服轮流说“还可以 / 有点大 / 有点小”。' },
+          { ko: '미션 3: 친구는 점원, 나는 손님이라고 생각하고 입어 보기부터 결제까지 이어서 말해 보세요.', zh: '任务3：假装朋友是店员、你是顾客，从试穿一直说到付款。' },
+          { ko: '미션 4: 검은색 셔츠를 찾는 상황으로 30초 안에 짧게 말해 보세요.', zh: '任务4：以“找黑色衬衫”的情境，在30秒内简短地说出来。' }
+        ]
+      }
+    };
+
+    function makeScenarioState(scenario) {
+      return {
+        flipped: new Set(),
+        matching: scenario.matchingSets.map(set => ({
+          selected: '',
+          matched: {},
+          feedback: '',
+          order: shuffle(set.pairs).map(item => item.id)
+        })),
+        dialogueAnswers: {},
+        dialogueChecked: {},
+        challengeAnswers: {},
+        challengeChecked: false,
+        challengeOptionOrder: scenario.challenge.map(item => shuffle(item.options))
+      };
+    }
+
+    const state = {
+      screen: 'menu',
+      active: null,
+      scenarios: Object.fromEntries(Object.entries(scenarios).map(([key, scenario]) => [key, makeScenarioState(scenario)]))
+    };
+
+    function shuffle(arr) {
+      return [...arr].sort(() => Math.random() - 0.5);
+    }
+
+    function escapeQ(text) {
+      return String(text).replace(/'/g, "\\'");
+    }
+
+    function lineKey(dialogueId, text) {
+      return `${dialogueId}::${text}`;
+    }
+
+    function render() {
+      const app = document.getElementById('app');
+      if (state.screen === 'menu') {
+        renderMenu(app);
+      } else {
+        renderScenario(app, scenarios[state.active], state.scenarios[state.active]);
+      }
+    }
+
+    function renderMenu(app) {
+      app.innerHTML = `
+        <section class="section">
+          <div class="card">
+            <div class="section-head">
+              <div>
+                <div class="eyebrow">Main menu</div>
+                <h3>Choose a scenario</h3>
+              </div>
+              <p class="muted">Start with one real-life situation and practice useful spoken Korean in a cleaner, simpler flow.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="menu-grid">
+            ${Object.values(scenarios).map((scenario, index) => `
+              <button class="menu-card" onclick="openScenario('${scenario.id}')">
+                <span class="menu-meta">Scenario ${String(index + 1).padStart(2, '0')}</span>
+                <h3>${scenario.title.split(' · ')[1] || scenario.title}</h3>
+                <p>${scenario.subtitle}</p>
+              </button>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderScenario(app, scenario, scenarioState) {
+      const matchTotal = scenario.matchingSets.reduce((sum, set) => sum + set.pairs.length, 0);
+      const matchDone = scenarioState.matching.reduce((sum, set) => sum + Object.keys(set.matched).length, 0);
+      const dialogueDone = scenario.dialogues.filter(dialogue => dialogue.lines.filter(line => line.answer).every(line => scenarioState.dialogueAnswers[lineKey(dialogue.id, line.text)])).length;
+      const challengeDone = Object.keys(scenarioState.challengeAnswers).length;
+
+      app.innerHTML = `
+        <div class="top-actions"><button class="secondary back-button" onclick="goBack()">← Back to menu</button></div>
+        <section class="section card hero">
+          <div class="hero-copy">
+            <div class="eyebrow">${scenario.subtitle}</div>
+            <h2>${scenario.title}</h2>
+            <p>${scenario.intro}</p>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><strong>${scenario.vocab.length}</strong><span>Vocab cards</span></div>
+            <div class="stat"><strong>${matchDone}/${matchTotal}</strong><span>Matching progress</span></div>
+            <div class="stat"><strong>${dialogueDone}/${scenario.dialogues.length}</strong><span>Dialogue blocks</span></div>
+            <div class="stat"><strong>${challengeDone}/${scenario.challenge.length}</strong><span>Speaking choices</span></div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="card">
+            <div class="section-head">
+              <div>
+                <div class="eyebrow">Section 01</div>
+                <h3>Before you start</h3>
+              </div>
+              <p class="muted">A quick practical roadmap so students know what kinds of short spoken Korean actually help in this situation.</p>
+            </div>
+            <ol class="guide-list">
+              ${scenario.guide.map(item => `<li>${item}</li>`).join('')}
+            </ol>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="card">
+            <div class="section-head">
+              <div>
+                <div class="eyebrow">Section 02</div>
+                <h3>Useful vocab cards</h3>
+              </div>
+              <p class="muted">Tap to flip. Front = Korean. Back = Chinese plus one useful spoken example students can actually reuse.</p>
+            </div>
+            <div class="flip-grid">
+              ${scenario.vocab.map(item => renderFlip(item, scenario.id)).join('')}
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="card matching-block">
+            <div class="section-head">
+              <div>
+                <div class="eyebrow">Section 03</div>
+                <h3>Matching game</h3>
+              </div>
+              <p class="muted">${scenario.id === 'convenience' ? 'For convenience stores, item recognition is often more useful than forcing long awkward lines. This section focuses on common things students are likely to buy or notice.' : 'Match practical words and follow-up phrases to the lines where they sound most natural.'}</p>
+            </div>
+            ${scenario.matchingSets.map((set, index) => renderMatchingSet(scenario.id, set, index)).join('')}
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="card dialogue-stack">
+            <div class="section-head">
+              <div>
+                <div class="eyebrow">Section 04</div>
+                <h3>Guided dialogue builder</h3>
+              </div>
+              <p class="muted">Build short realistic conversations step by step with simple, reusable speaking chunks.</p>
+            </div>
+            ${scenario.dialogues.map(dialogue => renderDialogue(scenario.id, dialogue)).join('')}
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="card challenge-stack">
+            <div class="section-head">
+              <div>
+                <div class="eyebrow">Section 05</div>
+                <h3>Speaking-style choice practice</h3>
+              </div>
+              <p class="muted">출력부분은 말하는 방식으로 — choose the answer that sounds most natural if you were really speaking in that moment.</p>
+            </div>
+            ${scenario.challenge.map((item, index) => renderChallenge(scenario.id, item, index)).join('')}
+            <div class="actions">
+              <button onclick="checkChallenge('${scenario.id}')">Check challenge</button>
+              <button class="secondary" onclick="resetChallenge('${scenario.id}')">Reset challenge</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="card bonus-stack">
+            <div class="section-head">
+              <div>
+                <div class="eyebrow">Section 06</div>
+                <h3>Last notes for learning + fun</h3>
+              </div>
+              <p class="muted">A few extra reminders and speaking missions to make the language stick better after the main practice.</p>
+            </div>
+            <div class="bonus-card">
+              <div class="panel-label">학습 메모 / 学习提示</div>
+              <ul class="bonus-list">
+                ${scenario.bonusTips.map(item => `<li><div>${item.ko}</div><div class="muted">${item.zh}</div></li>`).join('')}
+              </ul>
+            </div>
+            <div class="bonus-card">
+              <div class="panel-label">말하기 미션 / 口语任务</div>
+              <ul class="bonus-list">
+                ${scenario.funMissions.map(item => `<li><div>${item.ko}</div><div class="muted">${item.zh}</div></li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderFlip(item, scenarioId) {
+      const flipped = state.scenarios[scenarioId].flipped.has(item.id);
+      return `
+        <button class="flip-card ${flipped ? 'flipped' : ''}" onclick="toggleFlip('${scenarioId}', '${item.id}')">
+          <div class="flip-inner">
+            <div class="face front">
+              <div class="label">Korean</div>
+              <strong>${item.ko}</strong>
+            </div>
+            <div class="face back">
+              <div class="label">中文</div>
+              <strong>${item.zh}</strong>
+              <div class="mini">${item.example}</div>
+            </div>
+          </div>
+        </button>
+      `;
+    }
+
+    function renderMatchingSet(scenarioId, set, index) {
+      const s = state.scenarios[scenarioId].matching[index];
+      const isOk = s.feedback.startsWith('Good');
+      return `
+        <div>
+          <div class="matching-label">Practice block ${index + 1}</div>
+          <h4>${set.title}</h4>
+          <p class="muted">${set.instruction}</p>
+          <div class="matching-layout">
+            <div class="card">
+              <div class="word-bank">
+                ${set.pairs.map(item => `
+                  <button class="pill ${s.selected === item.word ? 'active' : ''} ${s.matched[item.id] ? 'done' : ''}" onclick="selectWord('${scenarioId}', ${index}, '${escapeQ(item.word)}')" ${s.matched[item.id] ? 'disabled' : ''}>${item.word}</button>
+                `).join('')}
+              </div>
+              <div class="feedback ${s.feedback ? (isOk ? 'ok' : 'bad') : ''}">${s.feedback || 'Choose a vocab word first, then tap the sentence.'}</div>
+              <button class="secondary" onclick="resetMatching('${scenarioId}', ${index})">Retry this set</button>
+            </div>
+            <div class="sentence-list">
+              ${s.order.map(id => {
+                const item = set.pairs.find(p => p.id === id);
+                return `
+                  <button class="sentence-btn ${s.matched[item.id] ? 'done' : ''}" onclick="tryMatch('${scenarioId}', ${index}, '${item.id}', '${escapeQ(item.word)}')">
+                    ${item.sentence}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDialogue(scenarioId, dialogue) {
+      const checked = state.scenarios[scenarioId].dialogueChecked[dialogue.id];
+      return `
+        <div class="dialogue-box">
+          <div class="panel-label">Dialogue</div>
+          <h4>${dialogue.title}</h4>
+          <p class="muted">${dialogue.focus}</p>
+          ${dialogue.lines.map(line => renderLine(scenarioId, dialogue.id, line, checked)).join('')}
+          <div class="actions">
+            <button onclick="checkDialogue('${scenarioId}', '${dialogue.id}')">Check dialogue</button>
+            <button class="secondary" onclick="resetDialogue('${scenarioId}', '${dialogue.id}')">Reset dialogue</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderLine(scenarioId, dialogueId, line, checked) {
+      if (!line.answer) {
+        return `
+          <div class="line">
+            <div class="speaker">${line.speaker}</div>
+            <div>${line.text}</div>
+          </div>
+        `;
+      }
+
+      const key = lineKey(dialogueId, line.text);
+      const current = state.scenarios[scenarioId].dialogueAnswers[key] || '';
+      const correct = checked && current === line.answer;
+      const wrong = checked && current && current !== line.answer;
+
+      return `
+        <div class="line ${correct ? 'correct' : ''} ${wrong ? 'wrong' : ''}">
+          <div class="speaker">${line.speaker}</div>
+          <div>
+            ${line.text.replace('______', `<select onchange="setDialogueAnswer('${scenarioId}', '${escapeQ(key)}', this.value)"><option value="">-- 선택 --</option>${line.options.map(option => `<option value="${option}" ${current === option ? 'selected' : ''}>${option}</option>`).join('')}</select>`) }
+            ${checked ? `<div class="note ${correct ? 'ok' : 'bad'}">${correct ? 'Good. That sounds natural here.' : `Better answer: ${line.answer}`}</div>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderChallenge(scenarioId, item, index) {
+      const current = state.scenarios[scenarioId].challengeAnswers[index] || '';
+      const checked = state.scenarios[scenarioId].challengeChecked;
+      const correct = checked && current === item.answer;
+      const wrong = checked && current && current !== item.answer;
+      const options = state.scenarios[scenarioId].challengeOptionOrder[index] || item.options;
+
+      return `
+        <div class="challenge-item ${correct ? 'correct' : ''} ${wrong ? 'wrong' : ''}">
+          <div class="panel-label">Speaking choice ${index + 1}</div>
+          <h4>${item.prompt}</h4>
+          <div class="question-zh">${item.zh}</div>
+          ${options.map(option => `
+            <label class="option ${current === option ? 'selected' : ''}">
+              <input type="radio" name="${scenarioId}-challenge-${index}" value="${option}" ${current === option ? 'checked' : ''} onchange="setChallengeAnswer('${scenarioId}', ${index}, '${escapeQ(option)}')" />
+              <span>${option}</span>
+            </label>
+          `).join('')}
+          ${checked ? `<div class="note ${correct ? 'ok' : 'bad'}">${correct ? 'Correct.' : `Best answer: ${item.answer}`}</div>` : ''}
+        </div>
+      `;
+    }
+
+    function openScenario(id) {
+      state.active = id;
+      state.screen = 'scenario';
+      render();
+    }
+
+    function goBack() {
+      state.active = null;
+      state.screen = 'menu';
+      render();
+    }
+
+    function toggleFlip(scenarioId, id) {
+      const flips = state.scenarios[scenarioId].flipped;
+      if (flips.has(id)) flips.delete(id); else flips.add(id);
+      render();
+    }
+
+    function selectWord(scenarioId, setIndex, word) {
+      state.scenarios[scenarioId].matching[setIndex].selected = word;
+      state.scenarios[scenarioId].matching[setIndex].feedback = `Selected: ${word}`;
+      render();
+    }
+
+    function tryMatch(scenarioId, setIndex, pairId, correctWord) {
+      const set = state.scenarios[scenarioId].matching[setIndex];
+      if (!set.selected) {
+        set.feedback = 'Choose a vocab word first.';
+        render();
+        return;
+      }
+      if (set.selected === correctWord) {
+        set.matched[pairId] = true;
+        set.feedback = `Good — ${correctWord} fits naturally here.`;
+        set.selected = '';
+      } else {
+        set.feedback = `Not quite. Try another sentence for ${set.selected}.`;
+      }
+      render();
+    }
+
+    function resetMatching(scenarioId, setIndex) {
+      state.scenarios[scenarioId].matching[setIndex] = {
+        selected: '',
+        matched: {},
+        feedback: '',
+        order: shuffle(scenarios[scenarioId].matchingSets[setIndex].pairs).map(item => item.id)
+      };
+      render();
+    }
+
+    function setDialogueAnswer(scenarioId, key, value) {
+      state.scenarios[scenarioId].dialogueAnswers[key] = value;
+    }
+
+    function checkDialogue(scenarioId, dialogueId) {
+      state.scenarios[scenarioId].dialogueChecked[dialogueId] = true;
+      render();
+    }
+
+    function resetDialogue(scenarioId, dialogueId) {
+      const dialogue = scenarios[scenarioId].dialogues.find(item => item.id === dialogueId);
+      state.scenarios[scenarioId].dialogueChecked[dialogueId] = false;
+      dialogue.lines.filter(line => line.answer).forEach(line => {
+        delete state.scenarios[scenarioId].dialogueAnswers[lineKey(dialogueId, line.text)];
+      });
+      render();
+    }
+
+    function setChallengeAnswer(scenarioId, index, value) {
+      state.scenarios[scenarioId].challengeAnswers[index] = value;
+    }
+
+    function checkChallenge(scenarioId) {
+      state.scenarios[scenarioId].challengeChecked = true;
+      render();
+    }
+
+    function resetChallenge(scenarioId) {
+      state.scenarios[scenarioId].challengeAnswers = {};
+      state.scenarios[scenarioId].challengeChecked = false;
+      render();
+    }
+
+    render();
+  </script>
+</body>
+</html>
